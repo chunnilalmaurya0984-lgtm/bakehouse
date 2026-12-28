@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apna Bakehouse | Fresh Cakes & Snacks</title>
+  <style>
+    :root {
+      --bg: #faf7f2;
+      --card: #ffffff;
+      --text: #1c1917;
+      --muted: #57534e;
+      --accent: #b45309;
+      --border: #e7e5e4;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand { font-weight: 700; font-size: 1.2rem; }
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+    main { max-width: 960px; margin: 0 auto; padding: 16px 20px 60px; }
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      margin-bottom: 28px;
+    }
+    .hero h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin-bottom: 10px; }
+    .hero p { color: var(--muted); max-width: 60ch; margin-bottom: 20px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .price { font-weight: 700; color: var(--accent); margin-top: 8px; }
+    .info {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">Apna Bakehouse</div>
+    <a class="btn" href="https://wa.me/919999999999?text=Hi%2C%20mujhe%20order%20karna%20hai" target="_blank" rel="noopener">
+      WhatsApp Order
+    </a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Fresh Cakes, Pastries &amp; Daily Snacks</h1>
+      <p>Local orders ke liye fast delivery aur custom birthday cakes. Direct WhatsApp par inquiry bhejein.</p>
+      <a class="btn" href="#menu">Menu Dekho</a>
+    </section>
+
+    <section id="menu" class="grid">
+      <article class="card">
+        <h3>Chocolate Truffle Cake</h3>
+        <p>500g eggless/regular option ke saath.</p>
+        <div class="price">₹499</div>
+      </article>
+      <article class="card">
+        <h3>Garlic Cheese Puff</h3>
+        <p>Evening tea ke saath fresh baked.</p>
+        <div class="price">₹79</div>
+      </article>
+      <article class="card">
+        <h3>Cold Coffee Combo</h3>
+        <p>1 cold coffee + 1 croissant.</p>
+        <div class="price">₹199</div>
+      </article>
+    </section>
+
+    <section class="info">
+      <strong>Timings:</strong> Mon–Sun, 9:00 AM – 9:30 PM &nbsp;|&nbsp;
+      <strong>Location:</strong> Main Market, Sector 4
+    </section>
+  </main>
+</body>
+</html>
