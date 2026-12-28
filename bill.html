@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quick Bill &amp; Discount Calculator</title>
+  <style>
+    :root {
+      --bg: #f5f5f4;
+      --card: #ffffff;
+      --text: #1c1917;
+      --muted: #57534e;
+      --accent: #0f766e;
+      --border: #e7e5e4;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 24px 16px;
+    }
+    .box {
+      max-width: 520px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+    h1 { font-size: 1.4rem; margin-bottom: 6px; }
+    p.sub { color: var(--muted); font-size: 0.95rem; margin-bottom: 20px; }
+    .field { margin-bottom: 14px; }
+    label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 6px; }
+    input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 1rem;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      border: 0;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+    .result {
+      margin-top: 20px;
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-radius: 12px;
+      padding: 16px;
+      display: grid;
+      gap: 8px;
+    }
+    .row { display: flex; justify-content: space-between; font-size: 0.98rem; }
+    .row strong { font-size: 1.08rem; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>Bill &amp; Discount Calculator</h1>
+    <p class="sub">Shop offers, GST/extra charge, ya group split instantly calculate karo.</p>
+
+    <div class="field">
+      <label for="amount">Original Bill (₹)</label>
+      <input id="amount" type="number" min="0" step="0.01" placeholder="e.g. 1200" />
+    </div>
+
+    <div class="field">
+      <label for="discount">Discount (%)</label>
+      <input id="discount" type="number" min="0" max="100" step="0.1" value="10" />
+    </div>
+
+    <div class="field">
+      <label for="people">Split Between (People)</label>
+      <input id="people" type="number" min="1" step="1" value="1" />
+    </div>
+
+    <button id="calcBtn" type="button">Calculate</button>
+
+    <div class="result" aria-live="polite">
+      <div class="row"><span>Discount Amount</span><span id="discOut">₹0.00</span></div>
+      <div class="row"><span>Final Bill</span><span id="finalOut">₹0.00</span></div>
+      <div class="row"><strong>Per Person</strong><strong id="perPersonOut">₹0.00</strong></div>
+    </div>
+  </div>
+
+  <script>
+    const fmt = (n) => "₹" + Number(n || 0).toFixed(2);
+    const calc = () => {
+      const amount = Math.max(0, parseFloat(document.getElementById("amount").value) || 0);
+      const discountPct = Math.min(100, Math.max(0, parseFloat(document.getElementById("discount").value) || 0));
+      const people = Math.max(1, parseInt(document.getElementById("people").value, 10) || 1);
+
+      const discAmt = (amount * discountPct) / 100;
+      const finalAmt = amount - discAmt;
+      const perPerson = finalAmt / people;
+
+      document.getElementById("discOut").textContent = fmt(discAmt);
+      document.getElementById("finalOut").textContent = fmt(finalAmt);
+      document.getElementById("perPersonOut").textContent = fmt(perPerson);
+    };
+
+    document.getElementById("calcBtn").addEventListener("click", calc);
+    ["amount", "discount", "people"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", calc);
+    });
+  </script>
+</body>
+</html>
